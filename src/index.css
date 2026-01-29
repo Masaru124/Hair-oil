@@ -1,0 +1,542 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   LUXURY BOTANICAL - GLOBAL STYLES
+   Sacred botanical ritual · slow luxury · earth + gold · calm confidence
+   ============================================ */
+
+/* Base styles with premium feel */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-sand text-forest-900 font-body;
+    overflow-x: hidden;
+  }
+
+  /* Premium heading styles */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-forest-900;
+  }
+
+  /* Selection color for luxury feel */
+  ::selection {
+    @apply bg-forest-200 text-forest-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-sand-200;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-forest-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-forest-400;
+  }
+}
+
+/* ============================================
+   NIGHT RITUAL DARK MODE BASE STYLES
+   ============================================ */
+
+.dark {
+  body {
+    @apply bg-charcoal text-sage;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-ivory;
+  }
+
+  ::selection {
+    @apply bg-charcoal-300 text-ivory;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-charcoal-300;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-charcoal-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-muted/50 rounded-full;
+  }
+}
+
+/* ============================================
+   COMPONENT CLASSES
+   ============================================ */
+
+@layer components {
+  /* Premium glass card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl shadow-soft;
+  }
+
+  /* Gold gradient text */
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500;
+  }
+
+  /* Gold border gradient */
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, #c8a24d 0%, #e6c77b 50%, #c8a24d 100%)
+      1;
+  }
+
+  /* Premium button base */
+  .btn-premium {
+    @apply relative px-8 py-4 font-medium rounded-full transition-all duration-500;
+  }
+
+  /* Primary forest button with gold accent */
+  .btn-primary {
+    @apply btn-premium bg-forest-900 text-sand hover:bg-forest-800 shadow-soft-hover;
+  }
+
+  /* Gold accent button */
+  .btn-gold {
+    @apply btn-premium bg-gradient-to-r from-gold-500 to-gold-soft text-forest-900 hover:from-gold-400 hover:to-gold-light shadow-gold-glow hover:shadow-gold-glow-soft;
+  }
+
+  /* Secondary outline button */
+  .btn-secondary {
+    @apply btn-premium border-2 border-forest-700 text-forest-800 hover:bg-forest-700 hover:text-sand;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply btn-premium text-forest-700 hover:bg-forest-100;
+  }
+
+  /* Gold outline button */
+  .btn-gold-outline {
+    @apply btn-premium border-2 border-gold-500 text-gold-600 hover:bg-gold-500 hover:text-forest-900;
+  }
+
+  /* Premium card hover effect */
+  .card-premium {
+    @apply bg-sand-100/50 backdrop-blur-sm p-8 rounded-2xl transition-all duration-500 hover:shadow-soft-hover hover:-translate-y-1;
+  }
+
+  /* Section padding */
+  .section-premium {
+    @apply py-20 lg:py-32 px-6 lg:px-12;
+  }
+
+  /* Container */
+  .container-premium {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  /* Gold glow effect container */
+  .gold-glow-container {
+    @apply relative;
+  }
+
+  .gold-glow-container::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-gradient-gold-radial opacity-50 pointer-events-none;
+  }
+
+  /* Section backgrounds */
+  .bg-hero-gradient {
+    @apply bg-gradient-hero;
+  }
+
+  .bg-ingredients {
+    @apply bg-sand;
+  }
+
+  .bg-how-it-works {
+    @apply bg-sand-100;
+  }
+
+  .bg-testimonials {
+    @apply bg-gradient-forest;
+  }
+
+  .bg-blog {
+    @apply bg-sand-200;
+  }
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+  .animation-delay-700 {
+    animation-delay: 700ms;
+  }
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+
+  /* Text shimmer effect */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Gold shimmer */
+  .text-gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(200, 162, 77, 0.6) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Glow effect */
+  .glow-effect {
+    box-shadow:
+      0 0 30px rgba(200, 162, 77, 0.3),
+      0 0 60px rgba(200, 162, 77, 0.1);
+  }
+
+  /* Premium gradient border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(135deg, #0f2a1d 0%, #163b2b 50%, #1f4d3a 100%);
+    border-radius: 9999px;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(135deg, #c8a24d 0%, #e6c77b 50%, #c8a24d 100%);
+    border-radius: 9999px;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  /* Floating elements */
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .floating-element-delayed {
+    animation: float 6s ease-in-out 3s infinite;
+  }
+
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Smooth transitions */
+  .transition-slow {
+    @apply transition-all duration-700;
+  }
+
+  .transition-medium {
+    @apply transition-all duration-500;
+  }
+}
+
+/* ============================================
+   GRAIN OVERLAY - LUXURY TEXTURE EFFECT
+   ============================================ */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.grain-overlay-light {
+  opacity: 0.04;
+}
+
+.grain-overlay-dark {
+  opacity: 0.06;
+}
+
+/* ============================================
+   NIGHT RITUAL DARK MODE STYLES
+   ============================================ */
+
+.dark {
+  /* Dark mode body - calm sage text on charcoal */
+  body {
+    @apply bg-charcoal text-sage;
+  }
+
+  /* Dark mode headings - warm ivory */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-ivory;
+  }
+
+  /* Glass card in dark mode */
+  .glass-card {
+    @apply bg-charcoal/60 backdrop-blur-md border-charcoal-200/30;
+  }
+
+  /* Premium card in dark mode - floating effect */
+  .card-premium {
+    @apply bg-charcoal-200/40 backdrop-blur-sm hover:bg-charcoal-200/50;
+  }
+
+  /* Premium button base - dark mode */
+  .btn-premium {
+    @apply transition-all duration-700;
+  }
+
+  /* Primary button in dark mode - olive with gold text */
+  .btn-primary {
+    @apply bg-charcoal-200 text-gold-300 border border-gold/30 
+           hover:bg-charcoal-300 hover:text-gold-200 hover:shadow-gold-glow-dark;
+  }
+
+  /* Gold accent button in dark mode */
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold-500 to-gold-soft text-charcoal
+           hover:from-gold-400 hover:to-gold-300 shadow-gold-glow-dark hover:shadow-gold-glow-hover;
+  }
+
+  /* Secondary outline button in dark mode */
+  .btn-secondary {
+    @apply border-2 border-charcoal-300 text-sage-100 
+           hover:bg-charcoal-300 hover:text-ivory;
+  }
+
+  /* Ghost button in dark mode */
+  .btn-ghost {
+    @apply text-sage-100 hover:bg-charcoal-200 hover:text-ivory;
+  }
+
+  /* Gold outline button in dark mode */
+  .btn-gold-outline {
+    @apply border-2 border-gold-500 text-gold-400 
+           hover:bg-gold-500 hover:text-charcoal;
+  }
+
+  /* Section backgrounds in dark mode */
+  .bg-hero-gradient {
+    @apply bg-gradient-night-ritual;
+  }
+
+  .bg-ingredients {
+    @apply bg-charcoal;
+  }
+
+  .bg-how-it-works {
+    @apply bg-charcoal-100;
+  }
+
+  .bg-testimonials {
+    @apply bg-gradient-night-ritual;
+  }
+
+  .bg-blog {
+    @apply bg-charcoal-200;
+  }
+
+  /* Gold glow container in dark mode */
+  .gold-glow-container::before {
+    @apply bg-gradient-gold-ritual opacity-60;
+  }
+
+  /* Selection color in dark mode */
+  ::selection {
+    @apply bg-gold-500/30 text-ivory;
+  }
+
+  /* Scrollbar in dark mode */
+  ::-webkit-scrollbar-track {
+    @apply bg-charcoal-300;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-charcoal-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-muted/50 rounded-full;
+  }
+
+  /* Premium badge in dark mode */
+  .badge-premium {
+    @apply bg-charcoal-300/50 text-sage-100 border-charcoal-300;
+  }
+
+  .badge-gold {
+    @apply bg-charcoal-300/30 text-gold-300 border-gold-500/30;
+  }
+
+  /* Divider in dark mode */
+  .divider-gold {
+    @apply via-gold-500/50;
+  }
+
+  /* Ornament in dark mode */
+  .ornament::before,
+  .ornament::after {
+    @apply via-gold-400/40;
+  }
+
+  .ornament-center {
+    @apply border-gold-500/60;
+  }
+}
+
+/* ============================================
+   LOADING ANIMATIONS
+   ============================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes oilDrop {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+
+/* Gold divider */
+.divider-gold {
+  @apply relative h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent my-8;
+}
+
+/* Ornament */
+.ornament {
+  @apply flex items-center justify-center gap-4;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  @apply flex-1 h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent;
+}
+
+.ornament-center {
+  @apply w-8 h-8 border-2 border-gold-400 rounded-full flex items-center justify-center;
+}
+
+/* Premium badge */
+.badge-premium {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-forest-100 text-forest-700 border border-forest-200;
+}
+
+.badge-gold {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gold-pale text-gold-muted border border-gold-200;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+@media (max-width: 640px) {
+  .section-premium {
+    @apply py-12 px-4;
+  }
+
+  .container-premium {
+    @apply px-4;
+  }
+}
